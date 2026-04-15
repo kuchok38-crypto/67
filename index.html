@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KUCHOK PANEL</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, #1a001f, #000);
+    color: white;
+}
+
+/* Center */
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Glass Box */
+.box {
+    width: 90%;
+    max-width: 350px;
+    padding: 25px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 30px rgba(160,32,240,0.4);
+}
+
+/* Input */
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    margin-top: 10px;
+    background: rgba(255,255,255,0.1);
+    color: white;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(45deg, #A020F0, #ff00ff);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #A020F0;
+}
+
+/* Panel */
+.menu {
+    display: none;
+    width: 90%;
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 20px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 30px rgba(160,32,240,0.4);
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.tab {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background: rgba(255,255,255,0.1);
+    color: white;
+}
+
+.tab.active {
+    background: #A020F0;
+}
+
+.slider {
+    width: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="center" id="loginPage">
+    <div class="box">
+        <h3>LOGIN PANEL</h3>
+        <input type="text" id="keyInput" placeholder="Enter Key...">
+        <button onclick="login()">LOGIN</button>
+        <p id="error" style="color:red; display:none;">Wrong key</p>
+    </div>
+</div>
+
+<!-- PANEL -->
+<div class="menu" id="panel">
+    <h3>KUCHOK PANEL</h3>
+
+    <div class="tabs">
+        <button class="tab active" onclick="showTab('aimbot')">Aimbot</button>
+        <button class="tab" onclick="showTab('info')">Info</button>
+    </div>
+
+    <div id="aimbotTab">
+        <label><input type="checkbox"> Enable Aim</label><br>
+        <label><input type="checkbox"> Enable FOV</label>
+
+        <div>
+            <input type="range" min="0" max="30" value="10" class="slider" id="fovSlider">
+            <span>FOV: <span id="fovValue">10</span></span>
+        </div>
+    </div>
+
+    <div id="infoTab" style="display:none;">
+        <p>Key: king</p>
+        <p>Device: <span id="device"></span></p>
+    </div>
+
+    <button onclick="inject()">INJECT</button>
+</div>
+
+<script>
+// LOGIN SYSTEM
+function login() {
+    let key = document.getElementById("keyInput").value;
+
+    if (key === "king") {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("panel").style.display = "block";
+    } else {
+        document.getElementById("error").style.display = "block";
+    }
+}
+
+// TAB SWITCH
+function showTab(tab) {
+    document.getElementById('aimbotTab').style.display = tab === 'aimbot' ? 'block' : 'none';
+    document.getElementById('infoTab').style.display = tab === 'info' ? 'block' : 'none';
+
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+}
+
+// FOV
+document.getElementById('fovSlider').oninput = function() {
+    document.getElementById('fovValue').innerText = this.value;
+}
+
+// INJECT
+function inject() {
+    window.location.href = "freefireth://";
+}
+
+// DEVICE
+function detectDevice() {
+    let ua = navigator.userAgent;
+    document.getElementById("device").innerText =
+        /android/i.test(ua) ? "Android" :
+        /iPhone/i.test(ua) ? "iPhone" : "Unknown";
+}
+detectDevice();
+</script>
+
+</body>
+</html>
